@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: imageresizeonline-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        scope: build
+        value: ${MONGODB_URI}
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: ${CORS_ORIGIN}
+      - key: PORT
+        value: 5000
